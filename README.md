@@ -18,4 +18,19 @@ Optional flags:
 - `--firecracker-bin`: point to a specific Firecracker binary if it is not on `PATH`.
 - `--log-file`: write Firecracker logs to a chosen location (default `firecracker.log`).
 
+## Building a Debian rootfs with Docker
+
+You can create a minimal Debian rootfs image in a container (no privileged mounts required):
+
+```bash
+make rootfs ROOTFS_OUTPUT=hello-rootfs.ext4
+```
+
+Key variables you can override:
+
+- `ROOTFS_SIZE_MB` (default `256`) controls the ext4 image size.
+- `ROOTFS_SUITE`, `ROOTFS_ARCH`, `ROOTFS_MIRROR` customize the Debian release and mirror.
+
+The generated `rootfs.ext4` (or custom `ROOTFS_OUTPUT`) is ready to pass to Firecracker.
+
 When the script exits, you will have `snap_1.shot` and `snap_1.mem` alongside the script (unless you override the paths).
