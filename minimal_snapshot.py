@@ -206,6 +206,9 @@ def main() -> int:
         # Give the guest a moment to boot before capturing its state.
         time.sleep(1.0)
 
+        # Snapshotting requires the VM to enter a paused state first.
+        fc_request(api_sock, "PATCH", "/vm", {"state": "Paused"})
+
         snapshot_path = os.path.abspath(args.snapshot)
         mem_file_path = os.path.abspath(args.mem_file)
         os.makedirs(os.path.dirname(snapshot_path) or ".", exist_ok=True)
